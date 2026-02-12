@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Full Summary</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <div class="brand">Deepfake Shield</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/upload">Upload</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Full Summary</h2>
+        <p><strong>Filename:</strong> {{ filename }} | <strong>Type:</strong> {{ type }}</p>
+        <div class="result-box">
+            <p><strong>Status:</strong> {{ status }}</p>
+            <p><strong>Risk Score:</strong> {{ score }}%</p>
+            <p><strong>Confidence:</strong> {{ confidence }}%</p>
+        </div>
+        <div class="card" style="margin-top:16px;">
+            <h3>Overview</h3>
+            <p>{{ full_summary }}</p>
+        </div>
+        {% if type == 'audio' %}
+        <div class="card" style="margin-top:16px;">
+            <h3>Transcript</h3>
+            <p>{{ transcript or 'Transcript not available' }}</p>
+        </div>
+        {% endif %}
+        <div class="grid" style="margin-top:16px;">
+            <div class="card">
+                <h3>Stats</h3>
+                <pre style="white-space:pre-wrap;color:#7ae7df;">{{ stats | tojson(indent=2) }}</pre>
+            </div>
+        </div>
+        <br>
+        <a href="/api/report/{{ fid }}">View JSON Report</a>
+    </div>
+</body>
+</html>

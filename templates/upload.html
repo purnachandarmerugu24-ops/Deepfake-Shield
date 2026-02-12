@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Media</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Upload Audio or Video</h2>
+        <p>Supported formats: MP3, WAV, OGG, MP4, AVI, MKV</p>
+
+        <form action="/detect" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <br><br>
+            <button type="submit">Analyze Media</button>
+        </form>
+    </div>
+</body>
+</html>

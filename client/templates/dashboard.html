@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deepfake Analysis Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <div class="brand">Deepfake Shield</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/upload">Upload</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container layout">
+        <aside class="sidebar">
+            <a href="#progress">Progress</a>
+            <a href="#status">Status</a>
+            <a href="#details">Details</a>
+            <a href="#audio">Audio</a>
+            <a href="#video">Video</a>
+            <a href="#live">Live Score</a>
+        </aside>
+        <main>
+        <h2>Real-Time Analysis</h2>
+        <p>Select audio or video and watch live analysis.</p>
+        <form id="uploadForm">
+            <input type="file" name="file" id="fileInput" required>
+            <br><br>
+            <button type="submit">Start</button>
+        </form>
+        <div id="progress" class="section">
+            <div class="progress">
+                <div class="bar" id="bar"></div>
+            </div>
+            <p id="progressText">Waiting...</p>
+            <div class="ring-wrap">
+                <svg class="ring" width="120" height="120">
+                    <circle cx="60" cy="60" r="54" stroke="#222" stroke-width="12" fill="none"></circle>
+                    <circle id="ringProg" cx="60" cy="60" r="54" stroke="#00fff0" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"></circle>
+                </svg>
+            </div>
+        </div>
+        <div class="result-box section" id="resultBox">
+            <p><strong>Status:</strong> <span class="chip" id="status">-</span></p>
+            <p><strong>Risk Score:</strong> <span id="score">-</span>%</p>
+            <p><strong>Mode:</strong> <span id="mode">-</span></p>
+            <p><a id="summaryLink" href="#" style="display:none;color:#7ae7df;">Open Full Summary</a></p>
+        </div>
+        <div class="grid section" id="details">
+            <div class="card">
+                <h3>Details</h3>
+                <p><strong>Filename:</strong> <span id="filename">-</span></p>
+                <p><strong>Type:</strong> <span id="type">-</span></p>
+                <p><strong>Summary:</strong> <span id="summary">-</span></p>
+            </div>
+            <div class="card" id="audio">
+                <h3>Audio</h3>
+                <p><strong>Duration:</strong> <span id="duration">-</span>s</p>
+                <p><strong>MFCC mean:</strong> <span id="mfcc">-</span></p>
+                <p><strong>Letters count:</strong> <span id="letters">-</span></p>
+                <p><strong>Transcript:</strong> <span id="transcript">-</span></p>
+                <canvas id="audioChart" height="120"></canvas>
+            </div>
+            <div class="card" id="video">
+                <h3>Video</h3>
+                <p><strong>Frames:</strong> <span id="frames">-</span></p>
+                <p><strong>Blur mean:</strong> <span id="blur">-</span></p>
+                <p><strong>Faces total:</strong> <span id="faces">-</span></p>
+                <p><strong>Face frame ratio:</strong> <span id="face_ratio">-</span></p>
+                <canvas id="videoChart" height="120"></canvas>
+            </div>
+        </div>
+        <div class="card section" id="live" style="margin-top:16px;">
+            <h3>Live Score</h3>
+            <canvas id="scoreChart" height="120"></canvas>
+        </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/app.js"></script>
+    </body>
+    </html>

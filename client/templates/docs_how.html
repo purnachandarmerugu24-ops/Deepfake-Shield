@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Documentation - How It Works</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <div class="brand">Deepfake Shield</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/upload">Upload</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <h2>How It Works</h2>
+        <h3>Pipeline</h3>
+        <p>Client uploads media, server saves file and starts streaming analysis. Final report includes risk percentage, confidence, and feature summaries.</p>
+        <h3>Endpoints</h3>
+        <p>/api/upload creates a file id. /api/stream/&lt;id&gt; streams progress. /api/report/&lt;id&gt; returns a JSON report.</p>
+        <h3>Scoring</h3>
+        <p>Heuristics aggregate audio and video features. Optional ONNX models override the score when provided for higher accuracy.</p>
+        <h3>Dashboard UX</h3>
+        <p>Live charts update with partial scores. Cards display feature values and transcript when available.</p>
+        <h3>Extensibility</h3>
+        <p>Model interface accepts trained classifiers. Add multilingual ASR or improved detectors without changing the UI flow.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Documentation - Audio Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <div class="brand">Deepfake Shield</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/upload">Upload</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Audio Analysis</h2>
+        <p>Audio is processed to extract features and estimate deepfake likelihood. The pipeline is language-agnostic and focuses on signal properties.</p>
+        <h3>Features</h3>
+        <p>MFCC mean, Zero-Crossing Rate mean, Spectral Centroid mean, Spectral Rolloff mean, Chroma variance, duration.</p>
+        <h3>Transcript</h3>
+        <p>Optional transcript via local ASR when available, with letters count to provide context volume. Not required for detection.</p>
+        <h3>Model</h3>
+        <p>The system can load an ONNX classifier. When AUDIO_ONNX is set, features are fed to the model to produce a probability.</p>
+        <h3>Confidence</h3>
+        <p>Confidence combines feature ranges, transcript length, and duration to estimate reliability of the analysis.</p>
+        <h3>Endpoints</h3>
+        <p>/api/upload for file upload, /api/stream/&lt;id&gt; for streaming progress, /api/report/&lt;id&gt; for final summary.</p>
+    </div>
+</body>
+</html>

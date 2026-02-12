@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Documentation - Real-Time Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <div class="brand">Deepfake Shield</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/upload">Upload</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Real-Time Dashboard</h2>
+        <p>The dashboard streams live analysis for audio and video. It shows progress, partial scores, final percentage, confidence, and feature breakdowns.</p>
+        <h3>Sections</h3>
+        <p>Progress area, status chip, score percentage, mode type, details card, audio card, video card, live score chart.</p>
+        <h3>Workflow</h3>
+        <p>Upload media to /api/upload. The server saves a file id and starts streaming updates via /api/stream/&lt;id&gt;. After completion, the client requests /api/report/&lt;id&gt; for the detailed result.</p>
+        <h3>Streaming</h3>
+        <p>Server-Sent Events emit incremental updates. The client appends partial scores to a live chart and updates the ring and bar progress indicators.</p>
+        <h3>Outputs</h3>
+        <p>Risk score percentage, audio/video stats, transcript and letters count when available, confidence metric, and a summary.</p>
+    </div>
+</body>
+</html>

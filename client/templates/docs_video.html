@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Documentation - Video Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <div class="brand">Deepfake Shield</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/upload">Upload</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Video Analysis</h2>
+        <p>Video frames are analyzed for consistency and artifacts associated with deepfakes.</p>
+        <h3>Features</h3>
+        <p>Laplacian blur variance, inter-frame motion difference, high-frequency energy, color channel differences.</p>
+        <h3>Faces</h3>
+        <p>Face detection counts per frame and face-frame ratio to quantify presence and stability of faces throughout the clip.</p>
+        <h3>Model</h3>
+        <p>Optional ONNX video classifier can be loaded via VIDEO_ONNX to compute probability from aggregated features.</p>
+        <h3>Confidence</h3>
+        <p>Confidence includes frame count, facial statistics, blur and spectral metrics to reflect reliability.</p>
+        <h3>Streaming</h3>
+        <p>SSE emits per-frame partial scores enabling a responsive dashboard experience.</p>
+    </div>
+</body>
+</html>
